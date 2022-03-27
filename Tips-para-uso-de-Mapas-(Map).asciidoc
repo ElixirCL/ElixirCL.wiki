@@ -1,0 +1,125 @@
+## Tips para usar https://hexdocs.pm/elixir/master/Map.html[Map]
+
+Los https://hexdocs.pm/elixir/master/Map.html[mapas] son una estructura de datos
+escencial en _Elixir_.
+
+### Creación
+
+Tenemos este mapa simple
+
+```elixir
+persona = %{
+ :nombre => "Juan",
+ :apellido => "Pérez"
+}
+```
+
+Nos generará un mapa
+
+```elixir
+%{apellido: "Pérez", nombre: "Juan"}
+```
+
+```elixir
+persona[:nombre] # Juan
+persona[:apellido] # Pérez
+```
+
+Sin embargo si lo llamamos con strings nos dará `nil`
+
+```elixir
+persona["nombre"] # nil
+```
+
+Ésto se debe a que los identificadores fueron creados utilizando https://hexdocs.pm/elixir/master/Atom.html[Átomos].
+Si deseamos utilizar un string como identificador debemos utilizar la siguiente sintaxis:
+
+```elixir
+persona2 = %{
+  "nombre" => "Juan",
+  "apellido" => "Pérez"
+}
+```
+
+Lo que nos dará
+
+```elixir
+%{"apellido" => "Pérez", "nombre" => "Juan"}
+```
+
+```elixir
+persona2["nombre"] # Juan
+```
+
+*Importante*: Se debe destacar el uso del operador `=>` para asignar los valores, si utilizamos el operador `:` 
+los strings que utilicemos serán considerados átomos (si cumplen con el formato de átomo) automáticamente.
+
+```elixir
+persona3 = %{
+  "nombre": "Juan", # átomo
+  "apellido": "Pérez", # átomo
+  "número id": 18 # Es string
+}
+```
+
+Nos dará el siguiente resultado
+
+```elixir
+%{apellido: "Pérez", nombre: "Juan", "número id": 18}
+```
+
+También tenemos que tener en cuenta que el uso de strings, se diferencia 
+de las comillas simples y comillas dobles. Las comillas simples
+corresponden a otra estructura de datos llamadas https://elixir-lang.org/getting-started/binaries-strings-and-char-lists.html#charlists[Listas de Caracteres]. Las cuales son un arreglo de enteros que tienen una representación en la tabla ASCII.
+
+```elixir
+persona4 = %{
+  'nombre' => "Juan",
+  'apellido' => "Pérez"
+}
+```
+
+```elixir
+%{'apellido' => "Pérez", 'nombre' => "Juan"}
+```
+
+```elixir
+persona4['nombre'] # "Juan"
+persona4["nombre"] # nil
+persona4[:nombre] # nil
+```
+
+### https://hexdocs.pm/elixir/master/Map.html#get/3[Map.get]
+
+Es una función muy útil para obtener un valor dentro de un mapa y si el identificador tiene un valor `nil`
+se puede dar un valor pre determinado.
+
+```elixir
+# Como el identificador :año no está definido, devolverá 1989
+Map.get(persona, :año, 1989) 
+```
+
+## Conversión a Estructuras
+
+Para facilitar el acceso a las propiedades se puede crear una estructura que apoye al mapa.
+
+```elixir
+defmodule Persona do
+ defstruct [:nombre, :apellido]
+
+ def from(map) do
+   %Persona{
+       nombre: map[:nombre],
+       apellido: map[:apellido]
+    }
+ end
+end
+
+```
+
+```elixir
+persona5 = Persona.from(persona)
+persona5.nombre # "Juan"
+persona5.apellido # "Pérez"
+```
+
