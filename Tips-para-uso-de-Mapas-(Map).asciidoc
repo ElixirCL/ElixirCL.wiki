@@ -23,6 +23,8 @@ Nos generará un mapa
 ```elixir
 persona[:nombre] # Juan
 persona[:apellido] # Pérez
+persona.nombre # Juan
+persona.apellido # Pérez
 ```
 
 Sin embargo si lo llamamos con strings nos dará `nil`
@@ -102,6 +104,7 @@ Map.get(persona, :año, 1989)
 ## Conversión a Estructuras
 
 Para facilitar el acceso a las propiedades se puede crear una estructura que apoye al mapa.
+Esta estructura es útil para cuando tenemos resultados de una api y los identificadores son strings.
 
 ```elixir
 defmodule Persona do
@@ -122,4 +125,9 @@ persona5 = Persona.from(persona)
 persona5.nombre # "Juan"
 persona5.apellido # "Pérez"
 ```
+
+## Más info
+
+- https://dockyard.com/blog/2016/02/01/elixir-best-practices-deeply-nested-maps
+- https://dockyard.com/blog/2016/03/07/til-elixir-maps-have-built-in-syntax-for-updating
 
