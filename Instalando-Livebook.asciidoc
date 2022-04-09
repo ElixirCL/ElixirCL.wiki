@@ -1,0 +1,26 @@
+https://livebook.dev/[Livebook] es una herramienta muy útil para poder hacer experimentos y pruebas de código, 
+así como elaborar documentación interactiva.
+
+
+Normalmente con estos comandos bastaría:
+
+1. `mix local.rebar --force && mix local.hex --force`
+2. `mix escript.install hex livebook`
+3. `livebook server`
+
+
+Pero puede que falle debido a algunas configuracions adicionales:
+
+## tradicional
+
+Si instalaste _Elixir_ normalmente, asegúrate de que el directorio de los https://elixirschool.com/en/lessons/intermediate/escripts[escripts] esté dentro del https://en.wikipedia.org/wiki/PATH_(variable)[PATH].
+
+- Revisa que el directorio `~/.mix/escripts` se encuentre dentro de la variable de entorno _PATH_.
+
+## asdf
+
+Si instalaste _Elixir_ usando el gestor de versiones https://github.com/asdf-vm/asdf[asdf].
+Debes asegurarte de que los https://github.com/asdf-vm/asdf-elixir/blob/master/README.md#elixir-escripts-support[shims estén actualizados]. 
+
+- Ejecuta `asdf reshim elixir` para que los _escripts_ estén disponibles, después de la instalación.
+
