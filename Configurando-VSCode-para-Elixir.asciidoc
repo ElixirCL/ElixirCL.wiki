@@ -1,0 +1,29 @@
+https://code.visualstudio.com/[VSCode] (o https://vscodium.com/[VSCodium]) es uno de los mejores editores para utilizar con _Elixir_. 
+Acá tienes una selección de plugins y configuraciones para hacer más bonita tu experiencia programando _Elixir_.
+
+## Plugins
+
+- https://marketplace.visualstudio.com/items?itemName=JakeBecker.elixir-ls[Servidor de Lenguaje Elixir]
+- https://marketplace.visualstudio.com/items?itemName=phoenixframework.phoenix[Resaltador de Sintaxis para Templates Phoenix]
+- https://marketplace.visualstudio.com/items?itemName=msaraiva.surface[Resaltador de Sintaxis para SurfaceUI] (https://surface-ui.org/[Surface UI])
+
+## https://code.visualstudio.com/docs/editor/emmet[Configuración Emmet]
+
+```json
+"emmet.includeLanguages": {
+  "eex": "html",
+  "elixir": "html",
+  "html-eex": "html",
+  "javascript": "javascriptreact",
+  "phoenix-heex": "html",
+  "surface": "html"
+},
+"emmet.showSuggestionsAsSnippets": true,
+"emmet.triggerExpansionsOnTab": true
+```
+
+## Tips
+
+- https://dev.to/onpointvn/elixirls-intellisense-stop-working-29jo
+- https://thinkingelixir.com/elixir-in-vs-code/
+
