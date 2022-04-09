@@ -24,3 +24,11 @@ Debes asegurarte de que los https://github.com/asdf-vm/asdf-elixir/blob/master/R
 
 - Ejecuta `asdf reshim elixir` para que los _escripts_ estén disponibles, después de la instalación.
 
+## editor
+
+Si usas _VSCode_ puedes instalar
+
+- https://marketplace.visualstudio.com/items?itemName=josecfreittas.livebook[Sintaxis de Livebook]
+
+para hacer las cosas más simples.
+
