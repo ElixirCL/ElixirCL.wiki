@@ -1,4 +1,4 @@
-## Fuentes
+## Tipografías
 
 Algunas fuentes para programación:
 
@@ -10,13 +10,13 @@ Algunas fuentes para programación:
 https://code.visualstudio.com/[VSCode] (o https://vscodium.com/[VSCodium]) es uno de los mejores editores para utilizar con _Elixir_. 
 Acá tienes una selección de plugins y configuraciones para hacer más bonita tu experiencia programando _Elixir_.
 
-## Plugins
+### Plugins
 
 - https://marketplace.visualstudio.com/items?itemName=JakeBecker.elixir-ls[Servidor de Lenguaje Elixir]
 - https://marketplace.visualstudio.com/items?itemName=phoenixframework.phoenix[Resaltador de Sintaxis para Templates Phoenix]
 - https://marketplace.visualstudio.com/items?itemName=msaraiva.surface[Resaltador de Sintaxis para SurfaceUI] (https://surface-ui.org/[Surface UI])
 
-## https://code.visualstudio.com/docs/editor/emmet[Configuración Emmet]
+### https://code.visualstudio.com/docs/editor/emmet[Configuración Emmet]
 
 ```json
 "emmet.includeLanguages": {
@@ -31,7 +31,7 @@ Acá tienes una selección de plugins y configuraciones para hacer más bonita t
 "emmet.triggerExpansionsOnTab": true
 ```
 
-## Tips
+### Tips
 
 - https://dev.to/onpointvn/elixirls-intellisense-stop-working-29jo
 - https://thinkingelixir.com/elixir-in-vs-code/
