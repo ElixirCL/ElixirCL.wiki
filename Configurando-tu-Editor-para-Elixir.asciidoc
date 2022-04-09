@@ -1,3 +1,12 @@
+## Fuentes
+
+Algunas fuentes para programación:
+
+- https://github.com/source-foundry/Hack
+- https://pcaro.es/p/hermit/
+
+## Visual Studio Code
+
 https://code.visualstudio.com/[VSCode] (o https://vscodium.com/[VSCodium]) es uno de los mejores editores para utilizar con _Elixir_. 
 Acá tienes una selección de plugins y configuraciones para hacer más bonita tu experiencia programando _Elixir_.
 
@@ -26,4 +35,18 @@ Acá tienes una selección de plugins y configuraciones para hacer más bonita t
 
 - https://dev.to/onpointvn/elixirls-intellisense-stop-working-29jo
 - https://thinkingelixir.com/elixir-in-vs-code/
+
+## IntelliJ
+
+Si prefieres el https://www.jetbrains.com/idea/download/[editor de JetBrains]
+puedes usar el plugin https://github.com/KronicDeth/intellij-elixir
+
+## Vim
+
+Acá algunos links
+
+- https://www.mitchellhanberg.com/how-to-set-up-neovim-for-elixir-development/
+- https://github.com/elixir-editors/vim-elixir
+- https://github.com/LunarVim/LunarVim
+
 
