@@ -15,6 +15,7 @@ Acá tienes una selección de plugins y configuraciones para hacer más bonita t
 - https://marketplace.visualstudio.com/items?itemName=JakeBecker.elixir-ls[Servidor de Lenguaje Elixir]
 - https://marketplace.visualstudio.com/items?itemName=phoenixframework.phoenix[Resaltador de Sintaxis para Templates Phoenix]
 - https://marketplace.visualstudio.com/items?itemName=msaraiva.surface[Resaltador de Sintaxis para SurfaceUI] (https://surface-ui.org/[Surface UI])
+- https://marketplace.visualstudio.com/items?itemName=josecfreittas.livebook[Sintaxis de Livebook]
 
 ### https://code.visualstudio.com/docs/editor/emmet[Configuración Emmet]
 
