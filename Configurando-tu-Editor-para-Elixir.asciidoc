@@ -35,6 +35,7 @@ Acá tienes una selección de plugins y configuraciones para hacer más bonita t
 
 - https://dev.to/onpointvn/elixirls-intellisense-stop-working-29jo
 - https://thinkingelixir.com/elixir-in-vs-code/
+- https://www.gatlin.io/notes/elixir-test-setup-in-vscode
 
 ## IntelliJ
 
