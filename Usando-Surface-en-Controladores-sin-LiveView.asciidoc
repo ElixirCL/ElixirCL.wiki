@@ -1,0 +1,91 @@
+https://surface-ui.org/[SurfaceUI] es un framework para crear vistas en LiveView inspirado
+en frameworks javascript como React, Svelte y Vue.
+
+Es muy útil para facilitar la elaboración de vistas por medio de componentes.
+
+Además si no se necesita usar _LiveView_ también se puede utilizar para vistas tradicionales 
+en controladores de Phoenix.
+
+Los amigos https://elixir-lang.slack.com/archives/C01220C92QM/p1649951431816859[@paulstatezny] y https://elixirjp.slack.com/archives/C01JMMZM0SH/p1649978340357059?thread_ts=1649956408.855199&cid=C01JMMZM0SH[@にしぐち] nos comparten cómo hacer esto.
+
+
+Lo primero que hay que saber es que los structs devueltos por `%Phoenix.LiveView.Rendered{}` (que se generan utilizando el sigilo `~F`) pueden ser usados directamente en `iodata`.
+
+```elixir
+
+defmodule MyComponent do
+  use Surface.Component
+  prop message, :string
+  def render(assigns) do
+    ~F"""
+    Message: {@message}
+    """
+  end
+end
+
+MyComponent.render(%{message: "Hello"} ) |> Phoenix.HTML.Safe.to_iodata()
+# ["Message: ", "Hello", "\n"]
+
+|> to_string()
+# "Message: Hello\n"
+```
+
+También se puede aprovechar usando una función de apoyo
+
+```elixir
+# recibe un lambda
+def render_surface(surface_fn) do
+  # se usa {:safe, ...} para que no escape el HTML
+  {:safe, Phoenix.HTML.Safe.to_iodata(surface_fn.(%{}))}
+end
+
+# render tradicional de un controller
+def render("400.html", _assigns) do
+  render_surface(fn assigns ->
+    ~F"""
+    <Layout>
+      <ErrorCard ...>
+        <p class="text-gray-500">
+          ...
+        </p>
+      </ErrorCard>
+    </Layout>
+    """
+  end)
+end
+```
+
+Pero la función de apoyo quizás no es necesario si usamos un archivo `.sface`
+
+Primero agregamos _Surface_ a la función `view` del módulo _Web_
+
+```elixir
+# mi_app_web.ex
+def view do
+    quote do
+      #...
+      use Surface.View,
+        root: "lib/mi_app_web/templates"
+end
+```
+
+Creamos el archivo `.sface` en la misma ruta del controlador
+ejemplo `AccountController` tendrá una vista `.sface` en
+lib/mi_app_web/templates/account/my_template.sface
+
+```elixir
+<p>
+  Foo is {@foo}
+
+  {#if @bar}
+    Also, bar is true.
+  {/if}
+</p>
+```
+
+Y se llama el renderizado
+
+```elixir
+# Let's call this MiAppWeb.AccountController
+render(conn, "my_template.html", %{foo: "Bar", baz: true})
+```
