@@ -1,0 +1,38 @@
+Un simple proyecto para documentar la configuración del ambiente
+para desarrollo con Elixir en una Raspberry PI.
+
+La idea es tener un entorno minimalista pero bonito, que tenga todas las herramientas
+necesarias para desarrollar proyectos con Elixir. Buscando una estética Synthwave/Cyberpunk.
+
+El objetivo es tener un entorno que se pueda usar con el teclado lo más posible, 
+evitando el uso de ratón (solo para uso en el navegador).
+
+## Componentes de Hardware
+
+- Rasperry PI 4 Model B 8GB Ram comprada en https://altronics.cl/kit-raspberry-pi4-8gb
+- Tarjeta SD Kingstone 32 GB (KN3-042).
+
+## Componentes de Software
+
+Algunos software que se usarán, algunos son opcionales y mera opinión personal.
+
+- DietPI https://dietpi.com/ ARMv8 64-bit (https://dietpi.com/downloads/images/DietPi_RPi-ARMv8-Bullseye.7z)
+- https://dwm.suckless.org/
+- https://www.balena.io/etcher/
+- https://asdf-vm.com/
+- https://neovim.io/
+- https://github.com/alacritty/alacritty
+- https://ohmyz.sh/
+- https://librewolf.net/installation/debian/
+
+## Instalación de DietPI
+
+Para comenzar descargaremos la imagen de https://dietpi.com/downloads/images/DietPi_RPi-ARMv8-Bullseye.7z[DietPI] y utilizaremos
+https://www.balena.io/etcher/[Balena Etcher] para grabarla en nuestra tarjeta SD.
+
+La insertamos en nuestra Raspberry y comenzaremos el proceso de instalación.
+Idealmente siguiendo las guías de instalación y seguridad.
+
+- https://www.raspberrypi.com/documentation/computers/configuration.html#securing-your-raspberry-pi
+- https://raspberrypi-guide.github.io/other/Improve-raspberry-pi-security
+- https://dietpi.com/docs/install/
