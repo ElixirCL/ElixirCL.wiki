@@ -71,6 +71,7 @@ image:https://user-images.githubusercontent.com/292738/185677622-ef4ae111-076c-4
   [33m▀▀[37m[9C[33m [37m      [11C[33m [37m               [4C[33m [37m          [9C[33m [37m[3C[33m▀▀[37m
 [13C
 ```
+mayor info sobre los códigos de terminal acá: https://wiki.bash-hackers.org/scripting/terminalcodes
 
 Para configuarlo simplemente debemos editar el archivo `/etc/issue` 
 
