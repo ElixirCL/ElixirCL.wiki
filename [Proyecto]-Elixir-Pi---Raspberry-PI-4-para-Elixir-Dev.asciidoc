@@ -37,7 +37,7 @@ Idealmente siguiendo las guías de instalación y seguridad.
 - https://raspberrypi-guide.github.io/other/Improve-raspberry-pi-security
 - https://dietpi.com/docs/install/
 
-## Sofware Inicial
+## Config Inicial
 
 ### Actualización
 
@@ -53,7 +53,16 @@ Nuestro editor de cabecera será _NeoVim_, para instalarlo debemos https://githu
 # sudo apt-get install neovim
 ```
 
-## Login Screen
+### Configuración de las Fuentes de Terminal
+
+La terminal se verá mejor si se selecciona la fuente _TerminusBold_ de _16x32_.
+La terminal utiliza fuentes `.psf` (bitmap) y no permite `.ttf` (vectorial) https://raspberrypi.stackexchange.com/questions/71911/how-do-i-install-a-new-console-font[ver más].
+
+```sh
+# dpkg-reconfigure console-setup
+```
+
+### Login Screen
 
 Lo primero que haremos es poner un login screen bien pulento, recordando los viejos tiempos de la BBS.
 Usaremos el siguiente ANSI:
@@ -98,4 +107,23 @@ Para configuarlo simplemente debemos editar el archivo http://www.escomposlinux.
 ```sh
 # nvim /etc/issue
 ```
+
+### Avahi
+
+https://en.wikipedia.org/wiki/Avahi_(software)[Avahi] nos permite conectarnos a través del servicio Bonjour. 
+Si tienes un dispositivo con MacOS podrás ingresar simplemente usando `raspberrypi.local` en ves de la ip
+del dispositivo.
+
+https://www.howtogeek.com/167190/how-and-why-to-assign-the-.local-domain-to-your-raspberry-pi/[Para configurar este dominio especial] 
+debemos ejecutar:
+
+```sh
+# apt-get install avahi-daemon
+```
+
+También si se desea cambiar `raspberrypi` por otra cosa, se debe cambiar `/etc/hostname`
+en este caso lo llamamos `elixir`. Puedes reiniciar el dispositivo después de configurar esto.
+
+image:https://user-images.githubusercontent.com/292738/185731445-02775291-1c27-48f2-9ac5-bd6093ca4276.png[]
+
 
