@@ -42,17 +42,16 @@ Idealmente siguiendo las guías de instalación y seguridad.
 ### Actualización
 
 ```sh
-    sudo apt-get update
-
-    sudo apt-get upgrade
+# sudo apt-get update
+# sudo apt-get upgrade
+```
 
 ### Neovim
 Nuestro editor de cabecera será _NeoVim_, para instalarlo debemos https://github.com/neovim/neovim/wiki/Installing-Neovim[seguir su manual].
 
-
-
-
-
+```sh
+# sudo apt-get install neovim
+```
 
 ## Login Screen
 
@@ -96,6 +95,6 @@ mayor info sobre los códigos de terminal acá:
 Para configuarlo simplemente debemos editar el archivo http://www.escomposlinux.org/lfs-es/blfs-es-1.0/postlfs/logon.html[`/etc/issue`]
 
 ```sh
-# nano /etc/issue
+# nvim /etc/issue
 ```
 
