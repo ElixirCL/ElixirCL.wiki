@@ -235,20 +235,20 @@ $ touch tone.c
 #include <wiringPi.h>
 #include <softTone.h>
 
-#define	PIN	3
+#define	PIN 3
 
-int scale [23] = { 659, 659, 0, 659, 0, 523, 659, 0, 784, 0,0,0, 392, 0,0,0, 523, 0,0, 392, 0,0,330 } ;
+int scale[23] = { 659, 659, 0, 659, 0, 523, 659, 0, 784, 0,0,0, 392, 0,0,0, 523, 0,0, 392, 0,0,330 };
 
 int main ()
 {
-  int i ;
-  wiringPiSetup () ;
-  softToneCreate (PIN) ;
-  for (i = 0 ; i < 23 ; ++i)
-    {
-      printf ("%3d\n", i) ;
-      softToneWrite (PIN, scale [i]) ;
-      delay (200) ;
+  int i;
+  wiringPiSetup();
+  softToneCreate(PIN);
+  for (i = 0; i < 23; ++i)
+   {
+      printf("%3d\n", i);
+      softToneWrite(PIN, scale[i]);
+      delay(200);
     }
 }
 ```
@@ -256,4 +256,24 @@ int main ()
 ```sh
 $ cc -o tone tone.c -lwiringPi -lpthread
 ```
+
+### Instalar Exa
+
+https://the.exa.website/[exa] es una mejora al comando `ls`, le agrega color y otras funcionalidades modernas.
+
+```sh
+# apt-get install exa
+```
+
+Para poder ejecutarlo podemos utilizar `exa -lag --header` y aplicar un `alias` para reemplazar ls.
+
+Modificar `.bashrc` o `.zshrc` según corresponda para cada usuario en su `$HOME`.
+
+```sh
+alias ls='exa -lag --header'
+```
+
+Para fish se deberían https://www.joshfinnie.com/blog/moving-from-oh-my-zsh-to-starship-and-fish-shell/[configurar las abreviaciones].
+
+
 
