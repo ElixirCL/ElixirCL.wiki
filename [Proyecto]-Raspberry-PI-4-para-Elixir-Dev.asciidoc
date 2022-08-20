@@ -182,9 +182,6 @@ aCOLOUR[0]='\e[35m'
 Ahora también podremos editar el mensaje que aparece al inicio
 modificando el archivo `/etc/motd` y eliminando el mensaje sobre Debian que aparece.
 
-image:https://user-images.githubusercontent.com/292738/185755394-6612cf45-b269-4e72-a112-9bbdc049a025.png[Elixir Pi]
-
-
 ### Avahi
 
 https://en.wikipedia.org/wiki/Avahi_(software)[Avahi] nos permite conectarnos a través del servicio Bonjour. 
