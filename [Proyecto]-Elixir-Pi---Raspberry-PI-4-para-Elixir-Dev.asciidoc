@@ -50,7 +50,14 @@ Idealmente siguiendo las guías de instalación y seguridad.
 Nuestro editor de cabecera será _NeoVim_, para instalarlo debemos https://github.com/neovim/neovim/wiki/Installing-Neovim[seguir su manual].
 
 ```sh
-# sudo apt-get install neovim
+# apt-get install neovim
+```
+
+### Git
+Nuestro control de versiones será con _GIT_.
+
+```sh
+# apt-get install git
 ```
 
 ### Configuración de las Fuentes de Terminal
