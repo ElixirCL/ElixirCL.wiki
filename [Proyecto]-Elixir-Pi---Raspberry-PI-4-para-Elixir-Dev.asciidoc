@@ -126,4 +126,47 @@ en este caso lo llamamos `elixir`. Puedes reiniciar el dispositivo después de c
 
 image:https://user-images.githubusercontent.com/292738/185731445-02775291-1c27-48f2-9ac5-bd6093ca4276.png[]
 
+### Compilador de C
+
+C es un lenguaje impresindible para la creación de herramientas y otras utilidades.
+Podemos instalar todas las dependencias necesarias con:
+
+```sh
+# dietpi-software install 16
+```
+
+#### Zumbador
+
+Se puede instalar adicionalmente un pequeño parlante para emitir sonidos desde los pines de GPIO.
+Se puede adquirir un https://globalelectronica.cl/zumbadores-buzzers-y-microfonos/1873-5v15.html[BUZZER PIEZO ELECTRICO PARA PCB 5-15 VDC 12MM, Forma: 5V15]
+
+- https://www.bristolwatch.com/debian/beep.htm
+- https://computers.tutsplus.com/articles/creating-a-speaker-for-your-raspberry-pi-using-a-piezo-element--mac-59336
+- http://wiringpi.com/reference/software-tone-library/
+
+```c
+#include <stdio.h>
+#include <errno.h>
+#include <string.h>
+
+#include <wiringPi.h>
+#include <softTone.h>
+
+#define	PIN	3
+
+int scale [23] = { 659, 659, 0, 659, 0, 523, 659, 0, 784, 0,0,0, 392, 0,0,0, 523, 0,0, 392, 0,0,330 } ;
+
+int main ()
+{
+  int i ;
+  wiringPiSetup () ;
+  softToneCreate (PIN) ;
+  for (i = 0 ; i < 23 ; ++i)
+    {
+      printf ("%3d\n", i) ;
+      softToneWrite (PIN, scale [i]) ;
+      delay (200) ;
+    }
+}
+```
 
