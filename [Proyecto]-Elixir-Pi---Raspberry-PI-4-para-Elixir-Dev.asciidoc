@@ -151,6 +151,10 @@ Se puede adquirir un https://globalelectronica.cl/zumbadores-buzzers-y-microfono
 - https://computers.tutsplus.com/articles/creating-a-speaker-for-your-raspberry-pi-using-a-piezo-element--mac-59336
 - http://wiringpi.com/reference/software-tone-library/
 
+```sh
+$ touch tone.c
+```
+
 ```c
 #include <stdio.h>
 #include <errno.h>
@@ -175,5 +179,9 @@ int main ()
       delay (200) ;
     }
 }
+```
+
+```sh
+$ cc -o tone tone.c -lwiringPi -lpthread
 ```
 
