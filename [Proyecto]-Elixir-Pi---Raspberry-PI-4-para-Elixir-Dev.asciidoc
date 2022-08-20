@@ -69,7 +69,10 @@ La terminal utiliza fuentes `.psf` (bitmap) y no permite `.ttf` (vectorial) http
 # dpkg-reconfigure console-setup
 ```
 
-### Login Screen
+Ésto sólo aplica si vas a usar la pantalla directamente. Si te conectas por SSH a la raspberry entonces puede no ser necesario.
+De todas formas se puede configurar para mayor facilidad de lectura en pantallas con alta resolución.
+
+### Banners
 
 Lo primero que haremos es poner un login screen bien pulento, recordando los viejos tiempos de la BBS.
 Usaremos el siguiente ANSI:
@@ -102,18 +105,34 @@ image:https://user-images.githubusercontent.com/292738/185677622-ef4ae111-076c-4
 [33m░[37m [33m █▓▌ [35m▀[33m [37m[4C[33m [37m        [9C[33m [37m             [5C[33m  [37m                  [35m▀[37m   [33m█▓ ░[37m[0m
 [33m  [37m [33m▐█▓▌[37m[6C[33m [37m           [6C[33m [37m         [9C[33m  [37m             [7C[33m ▐█▌[37m[0m
 [33m▐▄▄██▀[37m[7C[33m [37m               [33m   [37m          [8C[33m  [37m                 [4C[33m ▓█▄▄▌[37m[0m
-  [33m▀▀[37m[9C[33m [37m      [11C[33m [37m   [31mDEBIAN 11     [4C[33m [37m        [9C[33m [37m[3C[33m▀▀
+  [33m▀▀[37m[9C[33m [37m      [11C[33m [37m   [35mELIXIR Pi     [4C[33m [37m        [9C[33m [37m[3C[33m▀▀
 ```
-mayor info sobre los códigos de terminal acá:
+
+Mayor info sobre los códigos de terminal acá:
 
 - https://wiki.bash-hackers.org/scripting/terminalcodes
 - https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797
 
-Para configuarlo simplemente debemos editar el archivo http://www.escomposlinux.org/lfs-es/blfs-es-1.0/postlfs/logon.html[`/etc/issue`]
+Para mayor información sobre la configuración de los banners podemos leer la https://dietpi.com/forum/t/tutorial-editing-ditepi-terminal-banner/2712[documentación de DietPi] al respecto.
+
+#### Boot Banner
+
+Para configurarlo simplemente debemos editar el archivo http://www.escomposlinux.org/lfs-es/blfs-es-1.0/postlfs/logon.html[`/etc/issue`].
+Aunque no se verá muy bien debido a las limitaciones de caracteres de la terminal tradicional.
 
 ```sh
 # nvim /etc/issue
 ```
+
+Si queremos ver como queda solo necesitamos aplicar el comando `cat`:
+
+```sh
+# cat /etc/issue
+```
+
+#### SSH Banner
+
+Si nos conectamos por _SSH_ también podemos poner un banner de bienvenida.
 
 ### Avahi
 
