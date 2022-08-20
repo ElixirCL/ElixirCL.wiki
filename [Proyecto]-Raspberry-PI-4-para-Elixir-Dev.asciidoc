@@ -275,5 +275,38 @@ alias ls='exa -lag --header'
 
 Para fish se deberían https://www.joshfinnie.com/blog/moving-from-oh-my-zsh-to-starship-and-fish-shell/[configurar las abreviaciones].
 
+### Instalar Starship
+
+Es un command prompt muy bueno y es compatible con _bash_, _zsh_ y _fish_.
+para instalarlo solo debemos seguir su https://starship.rs/guide/#%F0%9F%9A%80-installation[guía de instalación].
+
+```sh
+# curl -sS https://starship.rs/install.sh | sh
+```
+
+*bash*
+
+Añadir al final de `~/.bashrc`:
+
+```sh
+eval "$(starship init bash)"
+```
+
+*zsh*
+
+Añadir al final de `~/.zshrc`:
+
+```sh
+eval "$(starship init zsh)"
+```
+
+*fish*
+
+Añadir al final de `~/.config/fish/config.fish`:
+
+```fish
+starship init fish | source
+```
+
 
 
