@@ -201,7 +201,8 @@ debemos ejecutar:
 También si se desea cambiar `raspberrypi` por otra cosa, se debe cambiar `/etc/hostname`
 en este caso lo llamamos `elixir`. Puedes reiniciar el dispositivo después de configurar esto.
 
-image:https://user-images.githubusercontent.com/292738/185731445-02775291-1c27-48f2-9ac5-bd6093ca4276.png[]
+image:https://user-images.githubusercontent.com/292738/185757092-29523ce0-c819-4ad5-a7d1-6351f295b35c.png[Elixir Pi SSH]
+
 
 ### Compilador de C
 
