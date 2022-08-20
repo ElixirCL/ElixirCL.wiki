@@ -37,6 +37,23 @@ Idealmente siguiendo las guías de instalación y seguridad.
 - https://raspberrypi-guide.github.io/other/Improve-raspberry-pi-security
 - https://dietpi.com/docs/install/
 
+## Sofware Inicial
+
+### Actualización
+
+```sh
+    sudo apt-get update
+
+    sudo apt-get upgrade
+
+### Neovim
+Nuestro editor de cabecera será _NeoVim_, para instalarlo debemos https://github.com/neovim/neovim/wiki/Installing-Neovim[seguir su manual].
+
+
+
+
+
+
 ## Login Screen
 
 Lo primero que haremos es poner un login screen bien pulento, recordando los viejos tiempos de la BBS.
@@ -77,4 +94,8 @@ mayor info sobre los códigos de terminal acá:
 - https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797
 
 Para configuarlo simplemente debemos editar el archivo http://www.escomposlinux.org/lfs-es/blfs-es-1.0/postlfs/logon.html[`/etc/issue`]
+
+```sh
+# nano /etc/issue
+```
 
