@@ -22,7 +22,8 @@ Algunos software que se usarán, algunos son opcionales y mera opinión personal
 - https://asdf-vm.com/
 - https://neovim.io/
 - https://github.com/alacritty/alacritty
-- https://ohmyz.sh/
+- https://ohmyz.sh/ o https://fishshell.com/
+- https://starship.rs/
 - https://librewolf.net/installation/debian/
 
 ## Instalación de DietPI
