@@ -121,7 +121,7 @@ Para configurarlo simplemente debemos editar el archivo http://www.escomposlinux
 Aunque no se verá muy bien debido a las limitaciones de caracteres de la terminal tradicional.
 
 ```sh
-# nvim /etc/issue
+# vim /etc/issue
 ```
 
 Si queremos ver como queda solo necesitamos aplicar el comando `cat`:
@@ -133,6 +133,56 @@ Si queremos ver como queda solo necesitamos aplicar el comando `cat`:
 #### SSH Banner
 
 Si nos conectamos por _SSH_ también podemos poner un banner de bienvenida.
+
+Podemos ir a la línea 331 de `/boot/dietpi/func/dietpi-banner`
+y agregar lo siguiente:
+
+```bash
+# Elixir Header
+cat /etc/issue
+```
+
+```bash
+....
+#/////////////////////////////////////////////////////////////////////////////////////
+# Main Loop                          
+#/////////////////////////////////////////////////////////////////////////////////////
+                                             
+# Elixir Header
+cat /etc/issue  
+                                                     
+if (( $INPUT == 0 ))
+then                                                               
+    Print_Header
+    Print_Local_Ip                              
+....
+```
+
+Si ejecutamos 
+
+```sh
+# dietpi-banner
+```
+
+podremos configurar otras opciones del banner.
+
+Adicionalmente si editamos el archivo `/boot/dietpi/.dietpi-banner`
+podremos configurar los colores.
+
+```sh
+# vim /boot/dietpi/.dietpi-banner
+```
+Modificando el Color 0 que es de las líneas por un hermoso magenta elixir:
+
+```sh
+aCOLOUR[0]='\e[35m'
+```
+
+Ahora también podremos editar el mensaje que aparece al inicio
+modificando el archivo `/etc/motd` y eliminando el mensaje sobre Debian que aparece.
+
+image:https://user-images.githubusercontent.com/292738/185755394-6612cf45-b269-4e72-a112-9bbdc049a025.png[Elixir Pi]
+
 
 ### Avahi
 
