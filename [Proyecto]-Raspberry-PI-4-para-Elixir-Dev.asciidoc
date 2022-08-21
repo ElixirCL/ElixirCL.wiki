@@ -324,6 +324,37 @@ y nodejs, entre otros.
 # git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.10.2
 # 
 
+### Creando Usuario Elixir
+
+Para tener un sistema más seguro es necesario evitar logins con los usuarios `root` o `dietpi`,
+para esto crearemos un nuevo usuario llamado `elixir` con https://dietpi.com/forum/t/change-default-root-users-for-security/5810[privilegios de super usuario].
+
+```sh
+# useradd -mk /etc/skel -s /bin/bash elixir
+# passwd elixir
+# usermod -aG sudo elixir
+```
+
+Evitamos logins con `dietpi`
+
+```sh
+# usermod -L dietpi
+```
+
+Es recomendable mantener la capacidad de hacer login con `root` 
+si tenemos acceso local, para cualquier eventualidad. Asi que solamente debemos desactivar el acceso de root por ssh.
+
+De forma predeterminada el servidor de ssh de dietpi es https://dietpi.com/docs/software/ssh/#dropbear[Dropbear].
+Si usas https://www.ibm.com/docs/en/db2/11.1?topic=installation-enable-disable-remote-root-login[eliminamos el acceso a root por ssh[OpenSSH puedes ver ésta guía].
+
+
+
+
+
+
+
+
+
 
 
 
