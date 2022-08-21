@@ -61,6 +61,12 @@ Nuestro control de versiones será con _GIT_.
 # apt-get install git
 ```
 
+También si se trabaja mucho con Github se puede instalar https://github.com/github/hub[`hub`]:
+
+```sh
+# apt install hub
+```
+
 ### Configuración de las Fuentes de Terminal
 
 La terminal se verá mejor si se selecciona la fuente _TerminusBold_ de _16x32_.
@@ -307,6 +313,11 @@ Añadir al final de `~/.config/fish/config.fish`:
 ```fish
 starship init fish | source
 ```
+
+### Instalar Fish
+
+Vamos a usar Fish como nuestra terminal principal
+
 
 
 
