@@ -276,7 +276,7 @@ Para poder ejecutarlo podemos utilizar `exa -lag --header` y aplicar un `alias` 
 Modificar `.bashrc` o `.zshrc` según corresponda para cada usuario en su `$HOME`.
 
 ```sh
-alias ls='exa -lag --header'
+alias ls='exa -lag --header --icons'
 ```
 
 Para fish se deberían https://www.joshfinnie.com/blog/moving-from-oh-my-zsh-to-starship-and-fish-shell/[configurar las abreviaciones].
@@ -314,9 +314,16 @@ Añadir al final de `~/.config/fish/config.fish`:
 starship init fish | source
 ```
 
-### Instalar Fish
+### Instalando asdf
 
-Vamos a usar Fish como nuestra terminal principal
+https://asdf-vm.com/guide/getting-started.html#_1-install-dependencies[asdf] es un gestor de versiones útil para instalar elixir
+y nodejs, entre otros.
+
+```sh
+# apt install curl
+# git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.10.2
+# 
+
 
 
 
