@@ -207,6 +207,21 @@ en este caso lo llamamos `elixir`. Puedes reiniciar el dispositivo después de c
 image:https://user-images.githubusercontent.com/292738/185757092-29523ce0-c819-4ad5-a7d1-6351f295b35c.png[Elixir Pi SSH]
 
 
+#### Hostname
+
+Si se cambia el hostname, se debe asegurar de que esté dentro del https://www.lookip.net/ip/127.0.1.0[loopback] dentro del archivo
+`/etc/hosts`. Para evitar que salga el error https://www.globo.tech/learning-center/sudo-unable-to-resolve-host-explained/[sudo: unable to resolve host].
+
+Verificar que el contenido sea similar al siguiente:
+
+```text
+127.0.0.1 localhost
+127.0.1.1 elixir
+::1 localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+```
+
 ### Compilador de C
 
 C es un lenguaje impresindible para la creación de herramientas y otras utilidades.
@@ -323,6 +338,7 @@ y nodejs, entre otros.
 # apt install curl
 # git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.10.2
 # 
+```
 
 ### Creando Usuario Elixir
 
@@ -334,6 +350,8 @@ para esto crearemos un nuevo usuario llamado `elixir` con https://dietpi.com/for
 # passwd elixir
 # usermod -aG sudo elixir
 ```
+
+Adicionalmente le damos los privilegios para reiniciar la máquina.
 
 Evitamos logins con `dietpi`
 
