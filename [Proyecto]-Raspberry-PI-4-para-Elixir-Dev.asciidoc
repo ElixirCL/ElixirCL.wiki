@@ -351,7 +351,7 @@ para esto crearemos un nuevo usuario llamado `elixir` con https://dietpi.com/for
 # usermod -aG sudo elixir
 ```
 
-Adicionalmente le damos los privilegios para reiniciar la máquina.
+Adicionalmente configuramos el `.bashrc` https://github.com/ElixirCL/ElixirCL/wiki/%5BProyecto%5D-Raspberry-PI-4-para-Elixir-Dev#instalar-starship[para que ejecute starship].
 
 Evitamos logins con `dietpi`
 
