@@ -424,7 +424,75 @@ En este caso sería la `25.0.4`
 $ asdf install erlang 25.0.4
 ```
 
+Agregamos Elixir:
 
+```sh
+$ asdf plugin-add elixir https://github.com/asdf-vm/asdf-elixir.git
+$ asdf list all elixir
+```
 
+Buscamos la versión y la instalamos.
+En este caso sería la `1.13.4-otp-25`
+
+Tenemos que tener la otp correspondiente a la versión de erlang que instalamos.
+
+```sh
+$ asdf install elixir 1.13.4-otp-25
+```
+
+Ahora definimos la versión global
+
+```sh
+$ asdf global erlang 25.0.4
+$ asdf global elixir 1.13.4-otp-25
+```
+
+Ahora si ejecutamos `elixir -v` 
+nos debería arrojar algo similar a:
+
+```text
+Erlang/OTP 25 [erts-13.0.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]
+
+Elixir 1.13.4 (compiled with Erlang/OTP 25)
+```
+
+### Instalar Phoenix
+
+Phoenix es el framework de desarrollo web por excelencia de Elixir. 
+Para instalarlo podemos https://hexdocs.pm/phoenix/installation.html[seguir su guía].
+
+```sh
+$ sudo apt-get install inotify-tools
+$ mix local.hex
+$ mix archive.install hex phx_new
+```
+
+#### Instalar PostgreSQL
+
+https://linuxhint.com/install-postgresql-debian/[_PostgreSQL_ es la base de datos] recomendada para proyectos con Phoenix.
+En este caso se ha instalado la versión *13*.
+
+```sh
+$ sudo apt install postgresql postgresql-contrib
+```
+
+Para saber el estado del servidor de _PostgreSQL_:
+
+```sh
+$ sudo systemctl status postgresql
+```
+
+Para iniciar el servidor o detener de _PostgreSQL_:
+
+```sh
+$ sudo systemctl start postgresql
+$ sudo systemctl stop postgresql
+```
+
+Para más https://wiki.debian.org/PostgreSql[opciones de configuración] se puede ver la https://www.postgresql.org/docs/13/[documentación]:
+
+- Archivos de configuración: `/etc/postgresql/[version]/[cluster]/`
+- Binarios: `/usr/lib/postgresql/[version]`
+- Archivos de datos: `/var/lib/postgresql/[version]/[cluster]`
 
 
