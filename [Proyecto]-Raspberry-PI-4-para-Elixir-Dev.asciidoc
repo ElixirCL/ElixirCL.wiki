@@ -383,7 +383,7 @@ Añadir al final de `~/.config/fish/config.fish`:
 starship init fish | source
 ```
 
-### Instalando asdf
+### Instalar asdf
 
 https://asdf-vm.com/guide/getting-started.html#_1-install-dependencies[asdf] es un gestor de versiones útil para instalar elixir
 y nodejs, entre otros.
@@ -402,13 +402,29 @@ fpath=(${ASDF_DIR}/completions $fpath)
 autoload -Uz compinit && compinit
 ```
 
-### Instalando Elixir
+### Instalar Elixir
 
 Lo primero que debemos hacer es https://www.coletiv.com/blog/how-to-correctly-install-erlang-and-elixir/[instalar las dependencias] para https://github.com/asdf-vm/asdf-erlang[Erlang] y https://github.com/asdf-vm/asdf-elixir[Elixir].
 
 ```sh
 $ sudo apt-get -y install build-essential autoconf m4 libncurses5-dev libwxgtk3.0-gtk3-dev libwxgtk-webview3.0-gtk3-dev libgl1-mesa-dev libglu1-mesa-dev libpng-dev libssh-dev unixodbc-dev xsltproc fop libxml2-utils libncurses-dev openjdk-11-jdk
 ```
+
+Agregamos Erlang:
+
+```sh
+$ asdf plugin add erlang https://github.com/asdf-vm/asdf-erlang.git
+$ asdf list all erlang
+```
+
+Buscamos la versión que queremos y la instalamos.
+En este caso sería la `25.0.4`
+
+```sh
+$ asdf install erlang 25.0.4
+```
+
+
 
 
 
