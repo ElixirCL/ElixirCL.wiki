@@ -304,12 +304,33 @@ Si usas https://www.ibm.com/docs/en/db2/11.1?topic=installation-enable-disable-r
 
 Ahora realizaremos toda la configuración restante utilizando el usuario `elixir`.
 
+```sh
+$ ssh elixir@elixir.local
+```
+
 ### Instalar ZSH
+
+Primero instalamos _zsh_ y la convertimos en la terminal predeterminada.
 
 ```sh
 $ sudo apt install zsh
+$ chsh -s $(which zsh)
 ```
 
+Luego instalamos https://ohmyz.sh/#install[Ohmyz.sh]
+
+```sh
+$ sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+```
+
+Ahora editamos `.zshrc` para añadir los https://github.com/MichaIng/DietPi/issues/180[comandos de Dietpi].
+
+```sh
+export PATH=$HOME/bin:/usr/local/bin:/usr/bin:/boot/dietpi:/boot/dietpi/func:/bin:/usr/sbin:/sbin:$PATH
+
+# Añadir al final del archivo
+/boot/dietpi/dietpi-login
+```
 
 ### Instalar Exa
 
@@ -370,7 +391,6 @@ y nodejs, entre otros.
 ```sh
 $ sudo apt install curl
 $ git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.10.2
-$ 
 ```
 
 
