@@ -464,6 +464,7 @@ Para instalarlo podemos https://hexdocs.pm/phoenix/installation.html[seguir su g
 ```sh
 $ sudo apt-get install inotify-tools
 $ mix local.hex
+$ mix local.rebar --force
 $ mix archive.install hex phx_new
 ```
 
@@ -474,6 +475,12 @@ En este caso se ha instalado la versión *13*.
 
 ```sh
 $ sudo apt install postgresql postgresql-contrib
+```
+
+Le añadimos la contraseña `postgres` al usuario `postgres`:
+
+```sh
+$ sudo passwd postgres
 ```
 
 Para saber el estado del servidor de _PostgreSQL_:
@@ -494,5 +501,16 @@ Para más https://wiki.debian.org/PostgreSql[opciones de configuración] se pued
 - Archivos de configuración: `/etc/postgresql/[version]/[cluster]/`
 - Binarios: `/usr/lib/postgresql/[version]`
 - Archivos de datos: `/var/lib/postgresql/[version]/[cluster]`
+
+#### Proyecto de Prueba
+
+Para probar que esta correctamente ejecutándose crearemos un https://hexdocs.pm/phoenix/up_and_running.html[nuevo proyecto de Phoenix].
+
+```sh
+$ mix phx.new prueba
+$ cd prueba
+$ mix ecto.create
+$ mix phx.server
+```
 
 
