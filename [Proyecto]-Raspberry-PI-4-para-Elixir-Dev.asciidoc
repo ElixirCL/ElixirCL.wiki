@@ -481,6 +481,8 @@ Le añadimos la contraseña `postgres` al usuario `postgres`:
 
 ```sh
 $ sudo passwd postgres
+$ sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
+$ sudo /etc/init.d/postgresql restart
 ```
 
 Para saber el estado del servidor de _PostgreSQL_:
@@ -494,6 +496,7 @@ Para iniciar el servidor o detener de _PostgreSQL_:
 ```sh
 $ sudo systemctl start postgresql
 $ sudo systemctl stop postgresql
+$ sudo /etc/init.d/postgresql restart
 ```
 
 Para más https://wiki.debian.org/PostgreSql[opciones de configuración] se puede ver la https://www.postgresql.org/docs/13/[documentación]:
@@ -510,7 +513,11 @@ Para probar que esta correctamente ejecutándose crearemos un https://hexdocs.pm
 $ mix phx.new prueba
 $ cd prueba
 $ mix ecto.create
-$ mix phx.server
 ```
 
+Veríamos un mensaje similar a:
+
+```text
+The database for Prueba.Repo has been created
+```
 
