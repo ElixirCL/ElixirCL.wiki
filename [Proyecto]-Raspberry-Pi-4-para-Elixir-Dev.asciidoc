@@ -1,5 +1,7 @@
 Un simple proyecto para documentar la configuración del ambiente
-para desarrollo con Elixir en una Raspberry PI.
+para desarrollo con Elixir en una Raspberry Pi. 
+
+También servirá en su mayoria para cualquier Debian 11.
 
 La idea es tener un entorno minimalista pero bonito, que tenga todas las herramientas
 necesarias para desarrollar proyectos con Elixir. Buscando una estética Synthwave/Cyberpunk.
@@ -505,6 +507,27 @@ Para más https://wiki.debian.org/PostgreSql[opciones de configuración] se pued
 - Binarios: `/usr/lib/postgresql/[version]`
 - Archivos de datos: `/var/lib/postgresql/[version]/[cluster]`
 
+#### Instalar NodeJS
+
+https://nodejs.org/en/[NodeJS] es utilizado para compilar los assets de Phoenix. Por lo que https://blog.logrocket.com/manage-node-js-versions-using-asdf/[necesitamos instalarlo] también
+utilizando `asdf`. Usaremos tanto la version `lts` como `latest`.
+
+```sh
+$ sudo apt -y install gnupg
+$ asdf plugin add nodejs https://github.com/asdf-vm/asdf-nodejs.git
+$ asdf list all nodejs
+$ asdf install nodejs lts
+$ asdf install nodejs latest
+$ asdf global nodejs latest
+```
+
+Verificamos que funcione con:
+
+```sh
+$ node -v
+v18.7.0
+```
+
 #### Proyecto de Prueba
 
 Para probar que esta correctamente ejecutándose crearemos un https://hexdocs.pm/phoenix/up_and_running.html[nuevo proyecto de Phoenix].
@@ -520,4 +543,37 @@ Veríamos un mensaje similar a:
 ```text
 The database for Prueba.Repo has been created
 ```
+
+Ahora ejecutamos los assets
+
+```sh
+$ mix assets.deploy
+```
+
+Y mostraría un mensaje como:
+
+```text
+Check your digested files at "priv/static"
+```
+
+Ahora debemos modificar el archivo `config/dev.exs` para permitir
+acceso a otras ips usando `[ip: {0, 0, 0, 0}, port: 4000]`.
+
+```elixir
+config :prueba, PruebaWeb.Endpoint,
+  # Binding to loopback ipv4 address prevents access from other machines.
+  # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
+  http: [ip: {0, 0, 0, 0}, port: 4000],
+```
+
+Finalmente podemos probar ejecutar el servidor con:
+
+```sh
+mix phx.server
+```
+
+Ahora podremos ver el resultado dentro del navegador.
+
+image:https://user-images.githubusercontent.com/292738/185839024-44d267a7-d984-4b80-9dc9-9070af306c71.png[]
+
 
