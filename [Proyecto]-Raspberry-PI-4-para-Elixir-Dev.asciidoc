@@ -393,12 +393,20 @@ $ sudo apt install curl
 $ git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.10.2
 ```
 
+Añadimos las configuraciones al final de `.zshrc`
 
+```sh
+# asdf
+. $HOME/.asdf/asdf.sh
+fpath=(${ASDF_DIR}/completions $fpath)
+autoload -Uz compinit && compinit
+```
 
+### Instalando Elixir
 
+Lo primero que debemos hacer es instalar las dependencias para https://www.coletiv.com/blog/how-to-correctly-install-erlang-and-elixir/[Erlang y Elixir]
 
-
-
-
-
+```sh
+$ sudo apt-get -y install build-essential autoconf m4 libncurses5-dev libwxgtk3.0-gtk3-dev libwxgtk-webview3.0-gtk3-dev libgl1-mesa-dev libglu1-mesa-dev libpng-dev libssh-dev unixodbc-dev xsltproc fop libxml2-utils libncurses-dev openjdk-11-jdk
+```
 
