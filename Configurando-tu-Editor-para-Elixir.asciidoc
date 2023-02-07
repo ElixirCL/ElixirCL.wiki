@@ -51,7 +51,9 @@ Acá algunos links
 
 - https://www.mitchellhanberg.com/how-to-set-up-neovim-for-elixir-development/
 - https://github.com/elixir-editors/vim-elixir
-- https://github.com/LunarVim/LunarVim
 - https://github.com/mhanberg/elixir.nvim
+
+Nosotros recomendamos usar https://github.com/LunarVim/LunarVim
+por que viene con muchas opciones geniales.
 
 
