@@ -5,6 +5,11 @@ Algunas fuentes para programación:
 - https://github.com/source-foundry/Hack
 - https://pcaro.es/p/hermit/
 
+Recomendamos usar las versiones de NerdFonts por que tienen muchos íconos de ayuda
+https://www.nerdfonts.com/font-downloads
+
+La versión que nos gusta es https://www.programmingfonts.org/#jetbrainsmono
+
 ## Visual Studio Code
 
 https://code.visualstudio.com/[VSCode] (o https://vscodium.com/[VSCodium]) es uno de los mejores editores para utilizar con _Elixir_. 
