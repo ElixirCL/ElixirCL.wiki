@@ -112,7 +112,7 @@ defmodule MisMacros do
   defmacro gen_functions(items) do
      for {func, word} <- items do
          name = String.to_atom(func)
-         quote binding_quotes: [name: name, word: word] do
+         quote bind_quoted: [name: name, word: word] do
              def name(), do: IO.inspect(word)
          end
      end
