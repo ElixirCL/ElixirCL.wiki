@@ -1,0 +1,99 @@
+El uso de macros nos abre las puertas para facilitar algunas tareas.
+con Elixir puedes modificar el https://es.wikipedia.org/wiki/%C3%81rbol_de_sintaxis_abstracta[AST] y extender
+el lenguaje o crear estructuras como funciones dinámicamente.
+
+
+## Materiales disponibles
+
+Para entender más sobre las macros podemos leer los siguientes temas:
+
+- https://www.theerlangelist.com/article/macros_1
+- https://www.theerlangelist.com/article/macros_2
+- https://elixirschool.com/en/lessons/advanced/metaprogramming/
+- https://pragprog.com/titles/cmelixir/metaprogramming-elixir/
+- https://elixir-lang.org/getting-started/meta/macros.html
+- https://hexdocs.pm/elixir/1.14/Macro.html
+
+## Higiene en Macros
+
+Cuando hablamos de higiene nos referimos al contexto donde la macro opera y si poluta el contexto
+de quien la invoca.
+
+De forma predeterminada las macros en Elixir son higiénicas, lo que quiere decir que operan en su propio contexto
+y no poluta el contexto de quien la invoca.
+
+Una macro no higiénica es aquella que utiliza funciones como https://hexdocs.pm/elixir/1.14/Macro.html#var/2[`var!()`]. Ya que esta función nos permite acceder o definir
+variables en el contexto de quien invoca a la macro, es decir, nos permite ensuciar el contexto superior.
+
+```elixir
+defmacro higienica() do
+  quote do
+     mivar = 1
+     IO.inspect(mivar)
+  end
+end
+
+defmacro poluta() do
+  quote do
+     IO.inspect(var!(mivar))
+     var!(mivar) = 1
+  end
+end
+```
+
+Si por ejemplo llamamos a la función `poluta`, podríamos acceder y alterar a `mivar`.
+
+```elixir
+def mifuncion() do
+  mivar = 2
+  poluta()
+  # Ahora mivar vale 1 
+  IO.inspect(mivar)
+end
+```
+
+## ¿Cuándo usar macros o cuándo usar funciones?
+
+Tanto macros como funciones pueden utilizar la macro https://hexdocs.pm/elixir/1.14/Kernel.SpecialForms.html#quote/2[`quote`]. La diferencia radica en cuándo son evaluadas.
+
+- Las macros son evaluadas en el tiempo de compilación.
+- Las funciones son evaluadas en el tiempo de ejecución.
+- Llamar a una función dentro de una macro, hace que la función se ejecute en tiempo de compilación, lo que permite tener control muy fino del AST de Elixir.
+
+
+
+## Pasando parámetros al importar
+
+Cuando importamos un módulo con macros, tradicionalmente usamos `use`.
+
+```elixir
+use MisMacros
+
+# Que es lo mismo que
+require MisMacros
+MisMacros.__using__([])
+```
+
+Para darle parámetros se utiliza un https://hexdocs.pm/elixir/1.14/Keyword.html[Keyword] list.
+
+```elixir
+use MisMacros, nombres: [primer: "Camilo", segundo: "Andrés"]
+```
+
+Y lo podemos utilizar dentro del macro
+
+```elixir
+
+defmodule MisMacros do
+  defmacro __using__(options) do
+
+    nombres = Keyword.get(options, :nombres)
+    primer = Keyword.get(nombres, :primer)
+    segundo = Keyword.get(nombres, :segundo)
+
+    quote bind_quotes: [primer: primer, segundo: segundo] do
+      IO.inspect {primer, segundo}
+    end
+  end
+end
+```
