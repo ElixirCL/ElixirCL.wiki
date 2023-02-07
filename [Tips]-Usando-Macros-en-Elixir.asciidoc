@@ -68,8 +68,11 @@ Cuando importamos un módulo con macros, tradicionalmente usamos `use`.
 
 ```elixir
 use MisMacros
+```
 
-# Que es lo mismo que
+Que es lo mismo que
+
+```elixir
 require MisMacros
 MisMacros.__using__([])
 ```
@@ -98,9 +101,9 @@ defmodule MisMacros do
 end
 ```
 
-## Creando funciones
+## Creando funciones dinámicamente
 
-Vamos a crear una macro con funciones
+Vamos a crear una macro con funciones. Se recomienda tener un `quote` por función.
 
 ```elixir
 
@@ -129,5 +132,32 @@ defmodule MisFunciones do
   def prueba() do
       hola()
   end
+end
+```
+
+## Bloques
+
+Para las macros podemos pasar como parámetro el bloque de una función
+
+```elixir
+defmacro mimacro(do: bloque) do
+  quote do
+
+    # ejecuta antes de invocar al bloque
+
+    unquote(bloque)
+
+    # después de invocar al bloque
+  end
+  # También podemos hacer pipe del resultado final
+  |> IO.inspect
+end
+```
+
+```elixir
+def mifunc() do
+  mimacro do {
+    IO.inspect 2 + 2
+  }
 end
 ```
