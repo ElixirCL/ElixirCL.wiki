@@ -94,7 +94,7 @@ defmodule MisMacros do
     primer = Keyword.get(nombres, :primer)
     segundo = Keyword.get(nombres, :segundo)
 
-    quote bind_quotes: [primer: primer, segundo: segundo] do
+    quote bind_quoted: [primer: primer, segundo: segundo] do
       IO.inspect {primer, segundo}
     end
   end
