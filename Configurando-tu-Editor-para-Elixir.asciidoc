@@ -56,4 +56,11 @@ Acá algunos links
 Nosotros recomendamos usar https://github.com/LunarVim/LunarVim
 por que viene con muchas opciones geniales.
 
+## Otros Editores
+
+Estos editores son buenos y tienen mención honrosa:
+
+- https://helix-editor.com/
+- https://zed.dev/
+
 
