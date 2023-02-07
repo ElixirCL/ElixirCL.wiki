@@ -95,6 +95,7 @@ defmodule MisMacros do
     segundo = Keyword.get(nombres, :segundo)
 
     quote bind_quotes: [primer: primer, segundo: segundo] do
+      import unquote(__MODULE__)
       IO.inspect {primer, segundo}
     end
   end
