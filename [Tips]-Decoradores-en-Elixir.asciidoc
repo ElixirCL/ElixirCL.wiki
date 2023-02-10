@@ -1,0 +1,54 @@
+Los decoradores son un patrón de diseño que nos permiten modificar el resultado de una función.
+Normalmente se utilizan para agregar comportamientos sin modificar la función.
+
+Uno de los casos de uso más tradicionales serían funciones de telemetría e instrumentación que nos permiten
+hacer mediciones de los tiempos de ejecución de cada función y enviarlos a lugares como https://prometheus.io/[Prometheus].
+
+Hay una forma simple de aplicar decoradores utilizando la biblioteca https://github.com/arjan/decorator
+
+Podemos leer un poco más sobre el patrón decorador en: https://refactoring.guru/design-patterns/decorator
+
+En comparación con otros patrones:
+
+- Adaptador (Adapter): Tiene una interfaz definida que permite estandarizar distintas bibliotecas que hacen lo mismo. Digamos por ejemplo cuando tenemos una biblioteca HTTP, el adaptador nos permitiría llamar a todas las bibliotecas usando las mismas funciones estandarizadas.
+
+- Proxy: La interfaz es la misma que en la biblioteca original, pero sus métodos funcionan de forma distinta. Digamos por ejemplo que se desea realizar un puente para reemplazar una biblioteca vieja por una nueva, pero dejando intacto quienes usan dicha biblioteca. 
+
+- Fachada (Façade): Se tiene una capa que permite simplificar el llamado y coordinación de otras funciones. Ayuda a ordenar códigos más complejos y estandarizar tareas repetitivas.
+
+## Decoradores
+
+Para definir un decorador utilizando la biblioteca se utiliza:
+
+```elixir
+defmodule MiModulo do
+  use Decorators.Define, [mi_decorador: 0, mi_decorador_con_parametro: 1]
+
+  def mi_decorador(body, context) do
+    quote do
+      unquote(body)
+    end
+  end
+
+  def mi_decorador_con_parametro(parametro, body, context) do
+    IO.inspect parametro
+    quote do
+      unquote(body)
+    end
+  end
+end
+```
+
+Se utilizaría de la siguiente forma:
+
+```elixir
+defmodule MiModuloDecorado do
+  use MiModulo
+
+  @decorate mi_funcion_con_parametro("HOLA")
+  def mi_funcion_decorada() do
+     IO.inspect "MUNDO"
+  end
+end
+```
+
