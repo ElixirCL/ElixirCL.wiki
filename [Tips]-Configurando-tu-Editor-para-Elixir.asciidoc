@@ -48,7 +48,10 @@ Acá tienes una selección de plugins y configuraciones para hacer más bonita t
 ## IntelliJ
 
 Si prefieres el https://www.jetbrains.com/idea/download/[editor de JetBrains]
-puedes usar el plugin https://github.com/KronicDeth/intellij-elixir
+puedes usar los plugins
+
+- https://plugins.jetbrains.com/plugin/7083-erlang
+- https://plugins.jetbrains.com/plugin/7522-elixir
 
 Te recomendamos usar https://www.jetbrains.com/webstorm/[WebStorm], por su soporte a JS.
 
