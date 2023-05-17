@@ -50,11 +50,28 @@ Acá tienes una selección de plugins y configuraciones para hacer más bonita t
 Si prefieres el https://www.jetbrains.com/idea/download/[editor de JetBrains]
 puedes usar el plugin https://github.com/KronicDeth/intellij-elixir
 
-Te recomendamos usar _WebStorm_, por su soporte a JS.
+Te recomendamos usar https://www.jetbrains.com/webstorm/[WebStorm], por su soporte a JS.
 
 Acá una guía de configuración 
 
 https://gideonbrimleaf.github.io/2021/03/05/elixir-intellij.html
+
+*TIP*
+
+Si utilizas _WebStorm_ puede que sea necesario añadir el archivo `.idea/misc.xml` para poder tener el autocompletado activado, 
+un pequeño bug ya que el plugin está pensado originalmente para _IntelliJ_.
+
+
+![Elixir SDK](https://github.com/ElixirCL/ElixirCL/assets/292738/c1d4a365-80e5-4c87-81ac-ba932bd5e849)
+
+- *Nota*: Asegurar que el `project-jdk-name` sea el mismo que el mostrado en el selector de SDK en `Language & Frameworks` Settings.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+    <component name="ProjectRootManager" version="2" languageLevel="JDK_20" project-jdk-name="Elixir 1.14.4-otp-25" project-jdk-type="Elixir SDK" />
+</project>
+```
 
 ## Vim
 
