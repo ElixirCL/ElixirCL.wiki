@@ -76,6 +76,16 @@ image:https://github.com/ElixirCL/ElixirCL/assets/292738/c1d4a365-80e5-4c87-81ac
 </project>
 ```
 
+### Plugins Recomendados
+
+- https://plugins.jetbrains.com/plugin/7391-asciidoc
+- https://plugins.jetbrains.com/plugin/9333-makefile-language
+- https://plugins.jetbrains.com/plugin/10044-atom-material-icons
+- https://plugins.jetbrains.com/plugin/16604-extra-toolwindow-colorful-icons
+- https://plugins.jetbrains.com/plugin/14726-zelda-progress-bar
+- https://plugins.jetbrains.com/plugin/7724-docker
+
+
 ## Vim
 
 Acá algunos links
