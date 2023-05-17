@@ -62,7 +62,7 @@ Si utilizas _WebStorm_ puede que sea necesario añadir el archivo `.idea/misc.xm
 un pequeño bug ya que el plugin está pensado originalmente para _IntelliJ_.
 
 
-![Elixir SDK](https://github.com/ElixirCL/ElixirCL/assets/292738/c1d4a365-80e5-4c87-81ac-ba932bd5e849)
+image:https://github.com/ElixirCL/ElixirCL/assets/292738/c1d4a365-80e5-4c87-81ac-ba932bd5e849[Elixir SDK]
 
 - *Nota*: Asegurar que el `project-jdk-name` sea el mismo que el mostrado en el selector de SDK en `Language & Frameworks` Settings.
 
