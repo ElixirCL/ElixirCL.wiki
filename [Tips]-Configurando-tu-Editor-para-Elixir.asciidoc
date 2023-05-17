@@ -50,6 +50,12 @@ Acá tienes una selección de plugins y configuraciones para hacer más bonita t
 Si prefieres el https://www.jetbrains.com/idea/download/[editor de JetBrains]
 puedes usar el plugin https://github.com/KronicDeth/intellij-elixir
 
+Te recomendamos usar _WebStorm_, por su soporte a JS.
+
+Acá una guía de configuración 
+
+https://gideonbrimleaf.github.io/2021/03/05/elixir-intellij.html
+
 ## Vim
 
 Acá algunos links
