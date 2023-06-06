@@ -97,6 +97,10 @@ Acá algunos links
 Nosotros recomendamos usar https://github.com/LunarVim/LunarVim
 por que viene con muchas opciones geniales.
 
+## Emacs
+
+- https://medium.com/@victor.nascimento/elixir-emacs-development-2023-edition-1a6ccc40629
+
 ## Otros Editores
 
 Estos editores son buenos y tienen mención honrosa:
