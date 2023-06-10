@@ -1,0 +1,10 @@
+El caso de uso será para un sistema web/api.
+
+- https://www.phoenixframework.org/[Phoenix Framework] + https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html[LiveView]: El framework web de Elixir por excelencia.
+- https://www.ash-hq.org/[Ash Framework]: Creación de un DSL que actúa como wrapper para GraphQL, REST, entre otros.
+- https://github.com/aesmail/kaffy[Kaffy]: Generador de paneles de administración.
+- https://prometheus.io/[Prometheus] + https://github.com/akoutmos/prom_ex[Promex]: Sistema de Instrumentación y Telemetría.
+- https://github.com/grafana/[Grafana]: Sistema de Observabilidad (Se conecta a Prometheus y muestra gráficos).
+- https://www.postgresql.org/[PostgreSQL]: La base de datos relacional de excelencia.
+- https://tailwindcss.com/[Tailwind] + https://surface-ui.org/[SurfaceUI] (opcional): Sistemas para elaborar interfaces Web.
+
