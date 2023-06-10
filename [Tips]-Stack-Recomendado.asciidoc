@@ -7,4 +7,5 @@ El caso de uso será para un sistema web/api.
 - https://github.com/grafana/[Grafana]: Sistema de Observabilidad (Se conecta a Prometheus y muestra gráficos).
 - https://www.postgresql.org/[PostgreSQL]: La base de datos relacional de excelencia.
 - https://tailwindcss.com/[Tailwind] + https://surface-ui.org/[SurfaceUI] (opcional): Sistemas para elaborar interfaces Web.
+- https://github.com/plausible/analytics[Plausible]: Alternativa Google Analytics.
 
