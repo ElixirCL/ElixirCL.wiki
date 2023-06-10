@@ -1,0 +1,13 @@
+Elixir Chile 🇨🇱 tiene el objetivo de crear artefactos
+de software, documentación y actividades para el fomento de
+la tecnología https://elixir-lang.org/[_Elixir_] en el país.
+
+++++
+<p align="center">
+<img src="https://raw.githubusercontent.com/ElixirCL/elixircl.github.io/main/assets/logo.png" style="width:200px;height:auto;margin-bottom:5%;" alt="logo" title="Elixir Chile. Logotipo creado por Efraín Zambrano.">
+</p>
+++++
+
+En ésta wiki es para contribuir con tips, tutoriales, o buenas ideas
+al utilizar _Elixir_.
+
