@@ -1,4 +1,4 @@
-El caso de uso será para un sistema web/api.
+## Web/API
 
 - https://www.phoenixframework.org/[Phoenix Framework] + https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html[LiveView]: El framework web de Elixir por excelencia.
 - https://www.ash-hq.org/[Ash Framework]: Creación de un DSL que actúa como wrapper para GraphQL, REST, entre otros.
@@ -8,4 +8,9 @@ El caso de uso será para un sistema web/api.
 - https://www.postgresql.org/[PostgreSQL]: La base de datos relacional de excelencia.
 - https://tailwindcss.com/[Tailwind] + https://surface-ui.org/[SurfaceUI] (opcional): Sistemas para elaborar interfaces Web.
 - https://github.com/plausible/analytics[Plausible]: Alternativa Google Analytics.
+
+## Aplicación Móvil
+
+- https://github.com/elixir-desktop/desktop[Elixir Desktop]: Creación de aplicaciones móviles utilizando Phoenix (WebView).
+- https://github.com/liveview-native[LiveView Native]: Implementación de aplicaciones móviles utilizando componentes Nativos. (Similar a LiveView)
 
