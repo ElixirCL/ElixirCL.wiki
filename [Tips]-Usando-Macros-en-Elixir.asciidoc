@@ -162,3 +162,19 @@ def mifunc() do
   }
 end
 ```
+
+### Ejemplo de Sigilo
+Un aporte de https://twitter.com/fceruti/status/1669365522297761792/photo/1[Francisco Ceruti]
+Permite simplificar `socket.assigns`.
+
+image:https://github.com/ElixirCL/ElixirCL/assets/292738/0f0a4420-f506-4946-87f8-89e6dbc298fc[]
+
+```elixir
+ defmacro sigil_a(expr, _modifiers) do
+    socket = Macro.var(:socket, nil)
+
+    quote do
+      Map.get(unquote(socket).assigns, String.to_existing_atom(unquote(expr)))
+    end
+  end
+```
