@@ -1,5 +1,6 @@
 
 In this article we will see how to install Elixir in Debian 12 using asdf vm.
+Also available in Japanese https://qiita.com/clsource/items/41a6f0a6b45e50cc5dc0
 
 ## Why Debian 12?
 
