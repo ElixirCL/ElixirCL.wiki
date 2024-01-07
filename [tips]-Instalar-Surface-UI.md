@@ -51,3 +51,10 @@ $ mix archive.install hex phx_new 1.7.7
 De esta forma tendremos una versión compatible de Phoenix con Surface.
 Ahora solo quedaría la instalación tradicional de surface añadiéndolo al `mix.exs` y ejecutando `mix surface.init --catalogue`
 
+## Solución de Problemas
+
+Si al momento de ejecutar el comando inicial da muchos mensajes de error. Lo ideal es tener las bases de datos y migraciones funcionando 
+(si es que se uso una base de datos).
+
+Antes de usar `mix surface.init` verificar que se haya realizado `mix ecto.setup` antes y se pueda ejecutar sin problemas el comando `mix phx.server`
+
