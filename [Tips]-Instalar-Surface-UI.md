@@ -58,3 +58,8 @@ Si al momento de ejecutar el comando inicial da muchos mensajes de error. Lo ide
 
 Antes de usar `mix surface.init` verificar que se haya realizado `mix ecto.setup` antes y se pueda ejecutar sin problemas el comando `mix phx.server`
 
+## Tabla de Versiones
+|Surface|LiveView|phx.new|Elixir (Recomendado)|OTP (Recomendado)|
+|---|---|---|---|---|
+|main|0.20|1.7.10|1.15|25|
+|0.11.x|0.19|1.7.7|1.14.5|24|
