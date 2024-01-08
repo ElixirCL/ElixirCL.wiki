@@ -22,7 +22,14 @@ Y luego activar el modo desarrollador en Windows para nuestro Usuario.
 
 ![Modo Desarollador](https://github.com/ElixirCL/ElixirCL/assets/292738/f8b5e4ee-8b25-4d0d-ab2e-cfafbf4bb813)
 
+Una vez cambiado los permisos podemos refrescar las políticas con el comando
 
+
+```
+gpupdate /force
+```
+
+Y reiniciar nuestro equipo para poder ejecutar Phoenix sin problemas.
 
 
 
