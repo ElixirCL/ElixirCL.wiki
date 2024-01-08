@@ -138,3 +138,9 @@ Y reiniciar nuestro equipo para poder ejecutar Phoenix sin problemas.
 
 - https://portal.perforce.com/s/article/3472
 - https://gist.github.com/huenisys/1efb64e57c37cfab7054c65702588fce
+
+## Configuración de VSCode
+
+Para ver una configuración recomendada se puede ver la sección
+[Configuración de Editores para Elixir](https://github.com/ElixirCL/ElixirCL/wiki/%5BTips%5D-Configurando-tu-Editor-para-Elixir#visual-studio-code).
+
