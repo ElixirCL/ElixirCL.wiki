@@ -98,6 +98,34 @@ de Windows, con el directorio bin de msys2.
 
 ![Variables de Entorno](https://github.com/ElixirCL/ElixirCL/assets/292738/7b51ee1d-9d84-4a0d-91a1-f3a41344871d)
 
+### Configuración de Git
+
+Adicionalmente se recomienda iniciar el ssh-agent al iniciar msys2 para git.
+añadir lo siguiente al final del archivo `.bashrc`
+
+```bash
+env=~/.ssh/agent.env
+
+agent_load_env () { test -f "$env" && . "$env" >| /dev/null ; }
+
+agent_start () {
+    (umask 077; ssh-agent >| "$env")
+    . "$env" >| /dev/null ; }
+
+agent_load_env
+
+# agent_run_state: 0=agent running w/ key; 1=agent w/o key; 2=agent not running
+agent_run_state=$(ssh-add -l >| /dev/null 2>&1; echo $?)
+
+if [ ! "$SSH_AUTH_SOCK" ] || [ $agent_run_state = 2 ]; then
+    agent_start
+    ssh-add
+elif [ "$SSH_AUTH_SOCK" ] && [ $agent_run_state = 1 ]; then
+    ssh-add
+fi
+
+unset env
+```
 
 ## PostgreSQL
 
@@ -173,33 +201,4 @@ https://gist.github.com/dhkatz/106891324c9624074a84d11e2691144b
             }
         }
     }
-```
-
-## Configuración de Git
-
-Adicionalmente se recomienda iniciar el ssh-agent al iniciar msys2 para git.
-añadir lo siguiente al final del archivo `.bashrc`
-
-```bash
-env=~/.ssh/agent.env
-
-agent_load_env () { test -f "$env" && . "$env" >| /dev/null ; }
-
-agent_start () {
-    (umask 077; ssh-agent >| "$env")
-    . "$env" >| /dev/null ; }
-
-agent_load_env
-
-# agent_run_state: 0=agent running w/ key; 1=agent w/o key; 2=agent not running
-agent_run_state=$(ssh-add -l >| /dev/null 2>&1; echo $?)
-
-if [ ! "$SSH_AUTH_SOCK" ] || [ $agent_run_state = 2 ]; then
-    agent_start
-    ssh-add
-elif [ "$SSH_AUTH_SOCK" ] && [ $agent_run_state = 1 ]; then
-    ssh-add
-fi
-
-unset env
 ```
