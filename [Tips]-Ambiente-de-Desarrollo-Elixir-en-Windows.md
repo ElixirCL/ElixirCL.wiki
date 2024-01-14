@@ -144,6 +144,27 @@ Y reiniciar nuestro equipo para poder ejecutar Phoenix sin problemas.
 Para ver una configuración recomendada se puede ver la sección
 [Configuración de Editores para Elixir](https://github.com/ElixirCL/ElixirCL/wiki/%5BTips%5D-Configurando-tu-Editor-para-Elixir#visual-studio-code).
 
+También sería bueno configurar msys2 como terminal predeterminada
+
+https://gist.github.com/dhkatz/106891324c9624074a84d11e2691144b
+
+**settings.json**
+
+```json
+    "terminal.integrated.defaultProfile.windows": "msys2",
+    "terminal.integrated.profiles.windows": {
+        "msys2": {
+            "path": "C:\\Users\\<MiUsuario>\\scoop\\apps\\msys2\\current\\usr\\bin\\bash.exe",
+            "args": ["--login", "-i"],
+            "env": {
+                "MSYSTEM": "MINGW64",
+                "CHERE_INVOKING": "1",
+                "MSYS2_PATH_TYPE": "inherit"
+            }
+        }
+    }
+```
+
 ## Configuración de Git
 
 Adicionalmente se recomienda iniciar el ssh-agent al iniciar msys2 para git.
