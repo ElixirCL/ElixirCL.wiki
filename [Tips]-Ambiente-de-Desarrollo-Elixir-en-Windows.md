@@ -89,6 +89,16 @@ pacman -S --noconfirm --needed base-devel autoconf automake make libtool mingw-w
 ```
 - https://github.com/elixir-desktop/desktop/blob/main/guides/getting_started.md
 
+### Configuración en Variables de Entorno de Windows
+
+Para poder acceder a las herramientas instaladas por Msys2 se puede configurar la variable de entorno _PATH_
+de Windows, con el directorio bin de msys2.
+
+`C:\Users\<Usuario>\scoop\apps\msys2\current\usr\bin`
+
+![Variables de Entorno](https://github.com/ElixirCL/ElixirCL/assets/292738/7b51ee1d-9d84-4a0d-91a1-f3a41344871d)
+
+
 ## PostgreSQL
 
 Se puede crear un script pequeño para iniciar la base de datos y luego crear un acceso directo en el escritorio
