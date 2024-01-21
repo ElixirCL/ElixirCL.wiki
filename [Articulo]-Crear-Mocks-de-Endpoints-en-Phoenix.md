@@ -60,6 +60,34 @@ if Mix.env() == :test do
 end
 ```
 
+### Importante
+El drama de usar `Mix.test()` es que no estará disponible al momento de hacer un release, 
+solo nos servirá para hacer pruebas.
+
+Para poder detectar el ambiente en producción se puede realizar el siguiente cambio.
+
+1. Agregar la constante `@env Mix.env()` al inicio de `mix.exs`.
+
+```elixir
+defmodule PracticeWeb.Router do
+  use PracticeWeb, :router
+  @env Mix.env()
+...
+```
+
+2. Usar la constante en el `if` anterior.
+
+```elixir
+if @env == :test do
+    scope "/mocks", PracticeWeb do
+      pipe_through :api
+      scope "/pokeapi" do
+        get "/pokemon", Mocks.PokeAPI.Pokemon, :index
+      end
+    end
+end
+```
+
 ## Crear nuestro controlador de mock
 
 El siguiente controlador devolverá las respuestas
