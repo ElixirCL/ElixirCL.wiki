@@ -51,4 +51,4 @@ En Phoenix esto sería la función `render`.
 El acumulador es transformado a un formato final, por ejemplo un string
 o número que será mostrado como resultado.
 
-## DFTBLWB
+## Do Fun Things with Big Loud Worker bees
