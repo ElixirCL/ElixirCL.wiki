@@ -54,4 +54,83 @@ Para instalar _Mob_ y crear un nuevo proyecto se debe usar el comando
 $ mix archive.install hex mob_new
 ----
 
-Esto instalará el comando `mob` el cual puede ser usado con `mix mob.new`
+Esto instalará el comando `mob` el cual puede ser usado con `mix mob.*`
+
+== Instalación de Dependencias
+
+Al ser un framework de aplicaciones móviles requiere de la instalación de las herramientas de Xcode (iOS)
+y Android Studio (Android). 
+
+[NOTE]
+====
+Xcode es exclusivo de computadores Apple.
+====
+
+Se recomienda la utilización de los gestores de paquetes: mise (https://mise.jdx.dev) y brew (https://brew.sh/)
+
+Antes de usar mob debemos instalar las siguientes dependencias:
+
+=== Elixir
+
+Para la versión de `Mob 0.6.14` se debe tener las siguientes versiones de Elixir y Erlang
+
+- Erlang 29: https://www.erlang.org/ (`$ mise use -g erlang@29`)
+- Elixir 1.20: https://elixir-lang.org/ (`$ mise use -g elixir@1.20.0-rc.5-otp-29`)
+
+[NOTE]
+====
+Ver la guía de instalación de Erlang y Elixir para las dependencias
+====
+
+=== Android
+
+Android Studio: https://developer.android.com/studio
+
+==== Java
+
+Es necesario Java 21 como máximo. Para esto se instalará `temurin` que viene preconfigurado.
+
+- temurin (Java 21): (`$ brew install --cask temurin@21`). 
+
+==== NDK
+
+Para Mob `0.6.14` se debe instalar `NDK 27.2.12479018`.
+
+> Android Studio → SDK Manager → SDK Tools → NDK (Side by side)
+
+Para versiones más recientes de _Mob_ se debe revisar el archivo de configuración
+`lib/mob_dev/ndk_version.ex` en el atributo `@recommended`.
+
+==== Platform Tools
+
+También en el SDK Manager de Android Studio instalar las herramientas de línea de comandos.
+`Android SDK Build-Tools` y `Android SDK Command-line Tools`. Ambas con la versión predefinida.
+
+Se debe verificar que las rutas de acceso estén en la variable de entorno de la terminal.
+
+[source, text]
+----
+PATH=$PATH:~/Library/Android/sdk/platform-tools:~/Library/Android/sdk/cmdline-tools/latest/bin:~/Library/Android/sdk/build-tools/latest 
+----
+
+Al ejecutar el comando `adb version` debería mostrar algo similar a lo siguiente:
+
+[source, text]
+----
+adb version  
+Android Debug Bridge version 1.0.41
+Version 36.0.2-14143358
+Installed as /Users/user/Library/Android/sdk/platform-tools/adb
+Running on Darwin 25.3.0 (arm64)
+----
+=== Xcode
+
+Xcode: https://developer.apple.com/xcode/
+
+=== Herramientas de Apoyo
+
+- Zig: https://ziglang.org/ (`$ mise use -g zig`)
+- ideviceinfo: (`$ brew install libimobiledevice`)
+
+
+
