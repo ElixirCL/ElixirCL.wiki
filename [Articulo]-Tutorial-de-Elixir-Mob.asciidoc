@@ -340,7 +340,7 @@ image::https://github.com/user-attachments/assets/77d4ace4-73df-4ccd-b983-817095
 Notar que el emulador debe estar ejecutandose
 ====
 
-Luego simplemente ejecutar `mob.delpoy --android`
+Luego simplemente ejecutar `mob.deploy --android`
 
 [source, bash]
 ----
