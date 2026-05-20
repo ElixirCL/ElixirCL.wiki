@@ -105,6 +105,7 @@ Para versiones más recientes de _Mob_ se debe revisar el archivo de configuraci
 
 También en el SDK Manager de Android Studio instalar las herramientas de línea de comandos.
 `Android SDK Build-Tools` y `Android SDK Command-line Tools`. Ambas con la versión predefinida.
+La usada en `Mob 0.6.14` es la `API 34`.
 
 Se debe verificar que las rutas de acceso estén en la variable de entorno de la terminal.
 
@@ -325,4 +326,35 @@ $ mix mob.deploy --ios
 Al abrir la aplicación en el simulador debería mostrar una pantalla similar a la siguiente:
 
 .Mob Demo iOS
-image:https://github.com/user-attachments/assets/c4e6a267-db3c-4922-9947-cfee0bc9a1f0[iPhone Simulator, width=30%]
+image::https://github.com/user-attachments/assets/c4e6a267-db3c-4922-9947-cfee0bc9a1f0[iPhone Simulator, width=30%]
+
+=== Android
+
+Para android se debe instalar un emulador con Android Studio → Device Manager.
+
+.Device Manager Android
+image::https://github.com/user-attachments/assets/77d4ace4-73df-4ccd-b983-817095fa7f66[Android, width=50%]
+
+[NOTE]
+====
+Notar que el emulador debe estar ejecutandose
+====
+
+Luego simplemente ejecutar `mob.delpoy --android`
+
+[source, bash]
+----
+$ mix mob.deploy --native --android
+----
+
+Para posteriores instalaciones solo se debe añadir los archivos `.beam` modificados.
+
+[source, bash]
+----
+$ mix mob.deploy --android
+----
+
+.Mob Demo Android
+image::https://github.com/user-attachments/assets/be78ea33-2108-4625-b9b3-6949f998816c[Android, width=30%]
+
+
