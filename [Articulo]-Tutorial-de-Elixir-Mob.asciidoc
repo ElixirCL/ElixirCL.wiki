@@ -322,5 +322,7 @@ Para posteriores instalaciones solo se debe añadir los archivos `.beam` modific
 $ mix mob.deploy --ios
 ----
 
+Al abrir la aplicación en el simulador debería mostrar una pantalla similar a la siguiente:
+
 .Mob Demo iOS
 image:https://github.com/user-attachments/assets/c4e6a267-db3c-4922-9947-cfee0bc9a1f0[iPhone Simulator, width=30%]
